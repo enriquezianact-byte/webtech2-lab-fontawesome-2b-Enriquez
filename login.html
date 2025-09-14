@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap Login with Spinner</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    /* 🌄 Background image */
+    body {
+      background: url('https://images.unsplash.com/photo-1508780709619-79562169bc64?auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+      background-size: cover;
+    }
+    /* Semi-transparent card */
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loadingScreen" class="d-none position-fixed top-0 start-0 w-100 h-100 bg-light bg-opacity-75 d-flex justify-content-center align-items-center">
+    <i class="fa fa-sync-alt fa-spin fa-4x text-danger"></i>
+  </div>
+
+  <!-- Main Container -->
+  <div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="card shadow p-4" style="max-width: 400px; width: 100%;">
+      <h3 class="text-center mb-4">Login</h3>
+
+      <!-- Bootstrap alert -->
+      <div id="loginAlert" class="alert alert-success d-none text-center" role="alert">
+        ✅ Login successful! 🎉
+      </div>
+
+      <form id="loginForm">
+        <!-- Email field -->
+        <div class="input-group mb-3">
+          <span class="input-group-text"><i class="fa fa-envelope"></i></span>
+          <input type="email" class="form-control" placeholder="Email" required>
+        </div>
+
+        <!-- Username field -->
+        <div class="input-group mb-3">
+          <span class="input-group-text"><i class="fa fa-user"></i></span>
+          <input type="text" class="form-control" placeholder="Username" required>
+        </div>
+
+        <!-- Password field with 👁️ toggle icon -->
+        <div class="input-group mb-3">
+          <span class="input-group-text"><i class="fa fa-lock"></i></span>
+          <input type="password" class="form-control" placeholder="Password" id="passwordField" required>
+          <span class="input-group-text" id="togglePassword" style="cursor: pointer;">
+            <i class="fa fa-eye"></i>
+          </span>
+        </div>
+
+        <!-- Remember Me checkbox -->
+        <div class="form-check mb-3">
+          <input type="checkbox" class="form-check-input" id="rememberMe">
+          <label class="form-check-label" for="rememberMe">
+            <i class="fa fa-check-square"></i> Remember Me
+          </label>
+        </div>
+
+        <!-- Login button -->
+        <button type="submit" class="btn btn-danger w-100">
+          <i class="fa fa-sign-in-alt"></i> Login
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JavaScript -->
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    const loadingScreen = document.getElementById('loadingScreen');
+    const loginAlert = document.getElementById('loginAlert');
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordField = document.getElementById('passwordField');
+
+    // Show/Hide password on eye icon click
+    togglePassword.addEventListener('click', () => {
+      const type = passwordField.type === 'password' ? 'text' : 'password';
+      passwordField.type = type;
+
+      // Toggle icon
+      togglePassword.querySelector('i').classList.toggle('fa-eye');
+      togglePassword.querySelector('i').classList.toggle('fa-eye-slash');
+    });
+
+    // Show spinner then success alert
+    loginForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      loginAlert.classList.add('d-none');
+      loadingScreen.classList.remove('d-none');
+      setTimeout(() => {
+        loadingScreen.classList.add('d-none');
+        loginAlert.classList.remove('d-none');
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
